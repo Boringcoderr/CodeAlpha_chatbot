@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>FAQ Chatbot</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: #f2f2f2;
+}
+
+.chatbox {
+    width: 420px;
+    margin: 40px auto;
+    background: white;
+    padding: 15px;
+    border-radius: 12px;
+    box-shadow: 0 0 15px rgba(0,0,0,0.2);
+}
+
+h2 {
+    text-align: center;
+}
+
+#chat {
+    height: 300px;
+    border: 1px solid #ccc;
+    padding: 10px;
+    overflow-y: auto;
+    margin-bottom: 10px;
+}
+
+.user {
+    text-align: right;
+    color: blue;
+    margin: 6px 0;
+}
+
+.bot {
+    text-align: left;
+    color: green;
+    margin: 6px 0;
+}
+
+input {
+    width: 70%;
+    padding: 8px;
+}
+
+button {
+    width: 25%;
+    padding: 8px;
+    cursor: pointer;
+}
+</style>
+</head>
+
+<body>
+
+<div class="chatbox">
+    <h2>🤖 FAQ Chatbot</h2>
+
+    <div id="chat"></div>
+
+    <input type="text" id="input" placeholder="Ask something...">
+    <button id="send">Send</button>
+</div>
+
+<script>
+// FAQ DATA
+const faqs = [
+    ["what is python", "Python is a high-level programming language."],
+    ["what is chatbot", "A chatbot is a software application that interacts with users."],
+    ["what is nlp", "NLP stands for Natural Language Processing."],
+    ["what is machine learning", "Machine learning allows systems to learn from data."],
+    ["how does chatbot work", "A chatbot matches user input with predefined answers."]
+];
+
+const chat = document.getElementById("chat");
+const input = document.getElementById("input");
+const send = document.getElementById("send");
+
+// CLEAN TEXT
+function clean(text) {
+    return text.toLowerCase().replace(/[^a-z ]/g, "");
+}
+
+// BOT LOGIC
+function getReply(message) {
+    message = clean(message);
+
+    // greetings
+    if (message === "hi" || message === "hello" || message === "hey") {
+        return "Hello! How can I help you?";
+    }
+
+    // thanks
+    if (message.includes("thank")) {
+        return "You're welcome 😊";
+    }
+
+    // faq matching
+    for (let i = 0; i < faqs.length; i++) {
+        if (message.includes(faqs[i][0])) {
+            return faqs[i][1];
+        }
+    }
+
+    return "Sorry, I don't understand.";
+}
+
+// SEND MESSAGE
+function sendMessage() {
+    const text = input.value.trim();
+    if (text === "") return;
+
+    chat.innerHTML += `<div class="user">You: ${text}</div>`;
+    chat.innerHTML += `<div class="bot">Bot: ${getReply(text)}</div>`;
+
+    input.value = "";
+    chat.scrollTop = chat.scrollHeight;
+}
+
+// BUTTON CLICK
+send.onclick = sendMessage;
+
+// ENTER KEY
+input.onkeydown = function (e) {
+    if (e.key === "Enter") {
+        sendMessage();
+    }
+};
+</script>
+
+</body>
+</html>
